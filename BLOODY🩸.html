@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOODY - Premium Roblox Scripts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blood-red: #DC0000;
+            --dark-red: #8B0000;
+            --pitch-black: #0A0A0A;
+            --deep-black: #141414;
+            --crimson-glow: #FF0000;
+            --text-gray: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--pitch-black);
+            color: var(--text-gray);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(220, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 2rem 5%;
+            background: linear-gradient(180deg, var(--deep-black) 0%, transparent 100%);
+            border-bottom: 2px solid var(--blood-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, var(--crimson-glow) 0%, var(--blood-red) 50%, var(--dark-red) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(220, 0, 0, 0.5);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .discord-btn {
+            padding: 1rem 2.5rem;
+            background: var(--blood-red);
+            color: white;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            border: 2px solid var(--crimson-glow);
+            box-shadow: 0 0 20px rgba(220, 0, 0, 0.6), inset 0 0 10px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .discord-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(220, 0, 0, 0.9), inset 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .language-selector select {
+            padding: 0.8rem 1.5rem;
+            background: rgba(20, 20, 20, 0.9);
+            color: var(--text-gray);
+            border: 2px solid var(--blood-red);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(220, 0, 0, 0.3);
+        }
+
+        .language-selector select:hover {
+            background: rgba(220, 0, 0, 0.2);
+            border-color: var(--crimson-glow);
+            box-shadow: 0 0 25px rgba(220, 0, 0, 0.6);
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(220, 0, 0, 0.8);
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            letter-spacing: 15px;
+            margin-bottom: 2rem;
+            background: linear-gradient(180deg, white 0%, var(--blood-red) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--text-gray);
+            animation: fadeIn 1.5s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .games-section {
+            margin: 5rem 0;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--deep-black) 0%, rgba(139, 0, 0, 0.1) 100%);
+            border-left: 5px solid var(--blood-red);
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            animation: slideLeft 1s ease-out;
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .games-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--blood-red);
+            margin-bottom: 2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .game-card {
+            background: rgba(20, 20, 20, 0.8);
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--dark-red);
+            border-radius: 5px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(220, 0, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateX(15px);
+            border-color: var(--blood-red);
+            box-shadow: -10px 0 30px rgba(220, 0, 0, 0.4);
+        }
+
+        .game-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--crimson-glow);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .game-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+
+        .scripts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin: 5rem 0;
+        }
+
+        .script-section {
+            background: var(--deep-black);
+            padding: 3rem;
+            border: 3px solid var(--blood-red);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .script-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--blood-red) 0%, transparent 70%);
+            opacity: 0.3;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .script-section:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(220, 0, 0, 0.6);
+        }
+
+        .script-section.premium {
+            border-color: var(--crimson-glow);
+            background: linear-gradient(135deg, var(--deep-black) 0%, rgba(220, 0, 0, 0.05) 100%);
+        }
+
+        .script-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .script-section.free h2 {
+            color: var(--text-gray);
+        }
+
+        .script-section.premium h2 {
+            color: var(--crimson-glow);
+            text-shadow: 0 0 20px rgba(220, 0, 0, 0.8);
+        }
+
+        .script-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .script-list li {
+            padding: 1.5rem;
+            margin: 1rem 0;
+            background: rgba(20, 20, 20, 0.6);
+            border-left: 4px solid var(--blood-red);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .script-list li:hover {
+            background: rgba(220, 0, 0, 0.1);
+            border-left-width: 8px;
+            padding-left: 2rem;
+        }
+
+        .script-item {
+            background: rgba(20, 20, 20, 0.6);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--blood-red);
+            transition: all 0.3s ease;
+        }
+
+        .script-item:hover {
+            background: rgba(220, 0, 0, 0.08);
+            border-left-width: 6px;
+        }
+
+        .script-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--crimson-glow);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .script-item p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .script-code {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem;
+            border: 1px solid var(--dark-red);
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #E0E0E0;
+            word-wrap: break-word;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--blood-red);
+            color: white;
+            border: 2px solid var(--crimson-glow);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(220, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .copy-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .copy-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .copy-btn:hover {
+            background: var(--crimson-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(220, 0, 0, 0.8);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: #00ff00;
+            color: black;
+            border-color: #00ff00;
+        }
+
+        .premium-purchase {
+            margin: 6rem 0;
+            padding: 4rem;
+            background: linear-gradient(135deg, rgba(220, 0, 0, 0.1) 0%, var(--deep-black) 50%, rgba(220, 0, 0, 0.1) 100%);
+            border: 3px solid var(--blood-red);
+            box-shadow: 0 0 50px rgba(220, 0, 0, 0.4), inset 0 0 50px rgba(220, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-purchase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(220, 0, 0, 0.05) 50%, transparent 70%);
+            animation: shimmer 8s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .premium-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .premium-badge {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .premium-badge h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 10px;
+            background: linear-gradient(135deg, var(--crimson-glow) 0%, #FFD700 50%, var(--crimson-glow) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(220, 0, 0, 0.6);
+            margin-top: 1rem;
+        }
+
+        .premium-description {
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            color: var(--text-gray);
+        }
+
+        .premium-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(20, 20, 20, 0.6);
+            border: 2px solid var(--dark-red);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            border-color: var(--blood-red);
+            background: rgba(220, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            background: var(--blood-red);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 20px rgba(220, 0, 0, 0.6);
+        }
+
+        .step p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+
+        .premium-buy-btn {
+            display: block;
+            width: fit-content;
+            margin: 3rem auto;
+            padding: 2rem 4rem;
+            background: linear-gradient(135deg, var(--blood-red) 0%, var(--crimson-glow) 100%);
+            color: white;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 40px rgba(220, 0, 0, 0.8), 0 0 80px rgba(255, 215, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .premium-buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .premium-buy-btn:hover::before {
+            width: 500px;
+            height: 500px;
+        }
+
+        .premium-buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(220, 0, 0, 1), 0 0 100px rgba(255, 215, 0, 0.6);
+            border-color: var(--crimson-glow);
+        }
+
+        .founder-section {
+            text-align: center;
+            margin: 6rem 0;
+            padding: 4rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(220, 0, 0, 0.05) 50%, transparent 100%);
+            position: relative;
+        }
+
+        .founder-section::before,
+        .founder-section::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(180deg, transparent 0%, var(--blood-red) 50%, transparent 100%);
+            transform: translateX(-50%);
+        }
+
+        .founder-section::before {
+            top: -100px;
+        }
+
+        .founder-section::after {
+            bottom: -100px;
+        }
+
+        .founder-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--blood-red);
+            margin-bottom: 1rem;
+            letter-spacing: 8px;
+        }
+
+        .founder-section .founder-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            letter-spacing: 15px;
+            background: linear-gradient(135deg, var(--crimson-glow) 0%, white 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(220, 0, 0, 0.5);
+        }
+
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 3rem 5%;
+            background: var(--deep-black);
+            border-top: 2px solid var(--blood-red);
+            margin-top: 5rem;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+                letter-spacing: 8px;
+            }
+
+            .scripts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .discord-btn {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    
+    <header>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <svg width="60" height="70" viewBox="0 0 40 50" style="filter: drop-shadow(0 0 10px rgba(220, 0, 0, 0.8));">
+                <path d="M20 5 C20 5, 10 15, 10 25 C10 32, 14 40, 20 40 C26 40, 30 32, 30 25 C30 15, 20 5, 20 5 Z" 
+                      fill="url(#bloodGradient)" stroke="#8B0000" stroke-width="1"/>
+                <ellipse cx="16" cy="22" rx="3" ry="4" fill="rgba(255, 255, 255, 0.3)"/>
+                <defs>
+                    <linearGradient id="bloodGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FF0000;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#8B0000;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="logo">BLOODY</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <div class="language-selector">
+                <select id="langSelect" onchange="changeLanguage()">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                </select>
+            </div>
+            <a href="https://discord.gg/Z4yy7aac" class="discord-btn" target="_blank" rel="noopener noreferrer">DISCORD</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>SCRIPTS ROBLOX ULTIMES</h1>
+            <p>
+                Bienvenue dans l'univers BLOODY, votre destination premium pour les scripts Roblox les plus puissants et performants. 
+                Nous proposons une collection exclusive de scripts optimisés pour améliorer votre expérience de jeu et vous donner l'avantage ultime. 
+                Que vous recherchiez des fonctionnalités gratuites ou des capacités premium avancées, BLOODY vous offre les outils les plus sophistiqués 
+                du marché, développés par une communauté passionnée de créateurs experts.
+            </p>
+        </section>
+
+        <section class="games-section">
+            <h2>Jeux Supportés</h2>
+            
+            <div class="game-card">
+                <h3>Fly Things and People</h3>
+                <p>
+                    Dominez les cieux avec nos scripts personnalisés pour Fly Things and People. Notre collection inclut des contrôles de vol améliorés, 
+                    des vitesses ajustables, des mécanismes de téléportation avancés et des fonctionnalités anti-détection pour une expérience de jeu 
+                    fluide et sécurisée. Explorez le monde du jeu comme jamais auparavant avec une liberté de mouvement totale et des capacités 
+                    extraordinaires qui transformeront votre gameplay.
+                </p>
+            </div>
+
+            <div class="game-card">
+                <h3>Tsunami for Brainrots</h3>
+                <p>
+                    Survivez aux tsunamis les plus intenses avec nos scripts dédiés pour Tsunami for Brainrots. Profitez de capacités de nage améliorées, 
+                    de prédictions de vagues en temps réel, de systèmes d'alerte précoce, et d'outils de construction automatique pour créer des refuges 
+                    indestructibles. Nos scripts vous donnent un avantage compétitif massif avec des fonctionnalités d'optimisation des performances 
+                    et des stratégies de survie avancées qui vous permettront de dominer chaque partie.
+                </p>
+            </div>
+        </section>
+
+        <div class="scripts-container">
+            <section class="script-section free">
+                <h2>Scripts Gratuits</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Accédez à notre collection de scripts gratuits de haute qualité. Ces scripts offrent des fonctionnalités essentielles 
+                    pour améliorer votre expérience de jeu sans aucun coût. Parfaits pour les débutants et les joueurs occasionnels qui 
+                    souhaitent découvrir le potentiel des scripts BLOODY. Bénéficiez de mises à jour régulières, d'un support communautaire 
+                    actif et d'une fiabilité éprouvée.
+                </p>
+                
+                <div class="script-item">
+                    <h3>✦ Fly Things and People - FREE</h3>
+                    <p>Capacités de vol, speed boost, téléportation et plus encore</p>
+                    <div class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/Free",true))()</div>
+                    <button class="copy-btn" onclick="copyScript(this, 'loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/Free&quot;,true))()')">COPIER LE SCRIPT</button>
+                </div>
+
+                <div class="script-item">
+                    <h3>✦ Tsunami for Brainrots - FREE</h3>
+                    <p>Survie améliorée, prédiction de vagues, capacités de nage optimisées</p>
+                    <div class="script-code">loadstring(game:HttpGet('https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/TsunamiBrainrotFree'))()</div>
+                    <button class="copy-btn" onclick="copyScript(this, 'loadstring(game:HttpGet(\'https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/TsunamiBrainrotFree\'))()')">COPIER LE SCRIPT</button>
+                </div>
+            </section>
+
+            <section class="script-section premium">
+                <h2>Scripts Premium</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Débloquez le véritable pouvoir avec nos scripts premium exclusifs. Conçus pour les joueurs sérieux qui exigent les 
+                    meilleures performances et les fonctionnalités les plus avancées. Bénéficiez d'un accès prioritaire aux nouvelles 
+                    fonctionnalités, d'un support technique dédié 24/7, de mises à jour instantanées et de capacités uniques qui vous 
+                    distingueront de la masse. Investissez dans l'excellence.
+                </p>
+                
+                <div class="script-item">
+                    <h3>★ Fly Things and People - PREMIUM</h3>
+                    <p>Ban & Kick Players, Smooth Kick All, Kick All, God Mode, Aimbot, ESP+, Anti-Ban et bien plus</p>
+                    <div class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/Premium",true))()</div>
+                    <button class="copy-btn" onclick="copyScript(this, 'loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/Premium&quot;,true))()')">COPIER LE SCRIPT</button>
+                </div>
+
+                <div class="script-item">
+                    <h3>★ Tsunami for Brainrots - PREMIUM</h3>
+                    <p>Capacités avancées : Auto-Farm Quantum, Protection maximale, Survie optimale</p>
+                    <div class="script-code">loadstring(game:HttpGet('https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/TsunamiBrainrotPrem'))()</div>
+                    <button class="copy-btn" onclick="copyScript(this, 'loadstring(game:HttpGet(\'https://raw.githubusercontent.com/BloodyV2/BloodyScript/refs/heads/main/TsunamiBrainrotPrem\'))()')">COPIER LE SCRIPT</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="premium-purchase">
+            <div class="premium-container">
+                <div class="premium-badge">
+                    <span style="font-size: 4rem;">★</span>
+                    <h2>DÉBLOQUEZ PREMIUM</h2>
+                </div>
+                <p class="premium-description">
+                    Accédez aux scripts les plus puissants et aux fonctionnalités exclusives. Le pass premium BLOODY vous donne 
+                    un accès à vie à tous nos scripts avancés, des mises à jour prioritaires et un support technique dédié.
+                </p>
+                <div class="premium-steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <p>Achetez le Game Pass Premium sur Roblox</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <p>Rejoignez notre serveur Discord</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <p>Créez un ticket et prouvez votre achat</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <p>Recevez vos accès Premium instantanément</p>
+                    </div>
+                </div>
+                <a href="https://www.roblox.com/game-pass/1564448123/bloody-prem" class="premium-buy-btn" target="_blank" rel="noopener noreferrer">
+                    ACHETER PREMIUM
+                    <span style="font-size: 0.9rem; display: block; margin-top: 0.5rem; letter-spacing: 1px;">SUR ROBLOX</span>
+                </a>
+                <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.8; text-align: center;">
+                    ⚠️ Important : Après l'achat, vous devez obligatoirement créer un ticket sur Discord avec une preuve 
+                    d'achat (screenshot) pour activer votre accès Premium.
+                </p>
+            </div>
+        </section>
+
+        <section class="founder-section">
+            <h2>FONDATEUR DE BLOODY</h2>
+            <div class="founder-name">LAX</div>
+            <p style="margin-top: 2rem; font-size: 1.3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Visionnaire et développeur passionné, LAX a créé BLOODY avec une mission : offrir à la communauté Roblox 
+                les scripts les plus puissants et fiables du marché. Avec des années d'expertise en programmation et une 
+                compréhension profonde des mécaniques de jeu, LAX continue de repousser les limites de ce qui est possible.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 BLOODY - SCRIPTS ROBLOX PREMIUM | FONDÉ PAR LAX | CRÉATEUR DU SITE : LOV3REAP3R</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+            Rejoignez notre communauté Discord pour obtenir de l'aide, des mises à jour et du contenu exclusif
+        </p>
+    </footer>
+
+    <script>
+        function copyScript(button, scriptText) {
+            // Créer un élément temporaire pour copier le texte
+            const tempInput = document.createElement('textarea');
+            tempInput.value = scriptText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                
+                // Changer le texte et le style du bouton
+                const originalText = button.textContent;
+                button.textContent = '✓ COPIÉ !';
+                button.classList.add('copied');
+                
+                // Réinitialiser après 2 secondes
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                console.error('Erreur lors de la copie:', err);
+                button.textContent = '✗ ERREUR';
+                setTimeout(() => {
+                    button.textContent = 'COPIER LE SCRIPT';
+                }, 2000);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        function changeLanguage() {
+            const lang = document.getElementById('langSelect').value;
+            alert('🌐 Changement de langue vers : ' + lang.toUpperCase() + '\n\nCette fonctionnalité sera disponible prochainement!\n\nLanguage change to: ' + lang.toUpperCase() + '\n\nThis feature will be available soon!');
+        }
+    </script>
+</body>
+</html>
